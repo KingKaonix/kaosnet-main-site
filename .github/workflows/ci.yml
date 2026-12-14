@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Install build essentials for native modules
+        run: sudo apt-get update && sudo apt-get install -y build-essential
       - run: corepack enable
       - run: corepack prepare pnpm@9.15.0 --activate
       - run: pnpm install --no-frozen-lockfile
@@ -39,6 +41,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Install build essentials for native modules
+        run: sudo apt-get update && sudo apt-get install -y build-essential
       - run: corepack enable
       - run: corepack prepare pnpm@9.15.0 --activate
       - run: pnpm install --no-frozen-lockfile
