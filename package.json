@@ -40,5 +40,10 @@
     "vitest": "^2.1.8"
   },
   "description": "A Next.js landing-page starter.",
-  "license": "MIT"
+  "license": "MIT",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
 }
