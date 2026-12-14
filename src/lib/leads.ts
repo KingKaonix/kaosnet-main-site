@@ -193,8 +193,12 @@ export function createLead(input: CreateLeadInput): Lead {
 }
 
 export function findLeadById(id: string): Lead | null {
-  const row = FIND_LEAD_BY_ID.get(id)
-  return row ? rowToLead(row) : null
+  try {
+    const row = FIND_LEAD_BY_ID.get(id)
+    return row ? rowToLead(row) : null
+  } catch {
+    return null
+  }
 }
 
 export function findDuplicateLead(email: string, businessName: string): Lead | null {
@@ -328,12 +332,20 @@ export function optOutLead(leadId: string): Lead | null {
 }
 
 export function getLeadsCountToday(): number {
-  return COUNT_LEADS_TODAY.get()?.count ?? 0
+  try {
+    return COUNT_LEADS_TODAY.get()?.count ?? 0
+  } catch {
+    return 0
+  }
 }
 
 export function findAllLeads(): Lead[] {
-  const rows = db.prepare('SELECT * FROM leads ORDER BY created_at DESC').all()
-  return rows.map(rowToLead)
+  try {
+    const rows = db.prepare('SELECT * FROM leads ORDER BY created_at DESC').all()
+    return rows.map(rowToLead)
+  } catch {
+    return []
+  }
 }
 
 export function findLeadsNeedingNurture(): Lead[] {
@@ -349,8 +361,12 @@ export function findLeadsNeedingNurture(): Lead[] {
 }
 
 export function getLeadsByStatus(): Record<string, number> {
-  const rows = COUNT_LEADS_BY_STATUS.all() as Array<{ status: string; count: number }>
-  return Object.fromEntries(rows.map((r) => [r.status, r.count]))
+  try {
+    const rows = COUNT_LEADS_BY_STATUS.all() as Array<{ status: string; count: number }>
+    return Object.fromEntries(rows.map((r) => [r.status, r.count]))
+  } catch {
+    return {}
+  }
 }
 
 export type DuplicateLead = {
