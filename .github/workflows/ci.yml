@@ -2,8 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [ "main", "master" ]
   pull_request:
+    branches: [ "main", "master" ]
 
 permissions:
   contents: read
@@ -17,12 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      # Installs the pnpm that packageManager in package.json pins, as Vercel does.
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
         with:
-          # The minimum package.json supports, so CI proves the floor works.
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
@@ -32,14 +31,13 @@ jobs:
       - run: pnpm test
       - run: pnpm build
 
-  # Playwright and Lighthouse against production builds of the site, next to the checks above.
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: pnpm
@@ -49,7 +47,7 @@ jobs:
       - run: pnpm test:e2e:preview
       - run: pnpm lighthouse
       - if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: e2e-reports
           path: |
