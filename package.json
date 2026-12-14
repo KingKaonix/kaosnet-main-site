@@ -62,5 +62,6 @@
       "puppeteer",
       "unix-dgram"
     ]
-  }
+  },
+  "packageManager": "pnpm@9.15.0"
 }
