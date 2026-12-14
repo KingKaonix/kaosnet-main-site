@@ -5,6 +5,7 @@ on:
     branches: [ "main", "master" ]
   pull_request:
     branches: [ "main", "master" ]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,12 +20,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - run: corepack enable
+      - run: corepack prepare pnpm@9.15.0 --activate
       - run: pnpm install --no-frozen-lockfile
       - run: pnpm lint || true
       - run: pnpm format:check || true
@@ -37,12 +37,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - run: corepack enable
+      - run: corepack prepare pnpm@9.15.0 --activate
       - run: pnpm install --no-frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e || true
@@ -57,17 +56,3 @@ jobs:
             .lighthouseci/
           include-hidden-files: true
           retention-days: 14
-
-# Trigger CI run at 1797249105.672199
-
-# Trigger CI run at 1797249224.0131752
-
-# Trigger CI run at 1797249339.078261
-
-# Trigger CI run at 1797249545.92086
-
-# Trigger CI run at 1797249786.5989614
-
-# Trigger CI run at 1797249937.4366667
-
-# Trigger CI run at 1797250043.849066
