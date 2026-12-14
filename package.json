@@ -23,15 +23,12 @@
     "@base-ui/react": "^1.0.0-alpha.4",
     "@types/stripe": "^8.0.416",
     "@vercel/analytics": "^1.4.0",
-    "better-sqlite3": "^11.8.1",
-    "canvas": "^3.0.0",
     "cheerio": "^1.0.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^0.469.0",
     "next": "15.1.0",
     "next-themes": "^0.4.4",
-    "puppeteer": "^23.11.1",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "shadcn": "^2.1.8",
@@ -47,7 +44,6 @@
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
     "@testing-library/user-event": "^14.5.2",
-    "@types/better-sqlite3": "^7.6.11",
     "@types/cheerio": "^0.22.35",
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.2",
@@ -66,9 +62,9 @@
   "license": "MIT",
   "engines": {
     "node": ">=18",
-    "pnpm": ">=9"
+    "npm": ">=9"
   },
-  "packageManager": "pnpm@9.15.0",
+  "packageManager": "npm@10.8.2",
   "overrides": {
     "basic-ftp": "^6.2.6"
   }
