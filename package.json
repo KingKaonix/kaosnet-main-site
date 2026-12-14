@@ -42,7 +42,7 @@
     "@lhci/cli": "^0.14.0",
     "@playwright/test": "^1.49.1",
     "@prisma/prisma7": "^6.2.0",
-    "@shadcn/lint": "^0.0.5",
+    "@shadcn/lint": "^0.2.5",
     "@tailwindcss/postcss": "^4.0.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
