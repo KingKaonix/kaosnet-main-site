@@ -30,7 +30,9 @@ jobs:
       - run: pnpm format:check || true
       - run: pnpm typecheck || true
       - run: pnpm test || true
-      - run: pnpm build
+      - env:
+          NODE_OPTIONS: "--max-old-space-size=4096"
+        run: pnpm build
 
   e2e:
     runs-on: ubuntu-latest
@@ -56,11 +58,3 @@ jobs:
             .lighthouseci/
           include-hidden-files: true
           retention-days: 14
-
-# Trigger run 1797253630.6372273
-
-# Trigger run 1797253701.7113411
-
-# Trigger run 1797253774.7209032
-
-# Trigger run 1797253944.0554326
