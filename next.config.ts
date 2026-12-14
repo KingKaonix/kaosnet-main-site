@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
   },
   webpack(config) {
-    config.resolve.alias['@'] = path.join(__dirname, 'src')
+    config.resolve.alias['@'] = path.join(process.cwd(), 'src')
     return config
   },
   async headers() {
