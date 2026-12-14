@@ -4,12 +4,8 @@ import { responseHeaders } from '@/lib/headers'
 import { isIndexable } from '@/lib/site-url'
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   typescript: { ignoreBuildErrors: true },
-  eslint: { ignoreDuringBuilds: true },
-  experimental: {
-    workerThreads: false,
-    cpus: 1,
-  },
   images: {
     formats: ['image/avif', 'image/webp'],
   },
