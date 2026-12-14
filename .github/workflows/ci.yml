@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: pnpm install
+      - run: pnpm install --strict-peer-dependencies=false
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm typecheck
@@ -39,7 +39,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: pnpm install
+      - run: pnpm install --strict-peer-dependencies=false
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - run: pnpm test:e2e:preview
