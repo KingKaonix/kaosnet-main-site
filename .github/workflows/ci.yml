@@ -22,14 +22,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-      - name: Install dependencies with npm
-        run: npm install
-      - run: npm run lint || true
-      - run: npm run format:check || true
-      - run: npm run typecheck || true
-      - run: npm test || true
-      - run: npm run build
+      - run: corepack enable
+      - run: corepack prepare pnpm@9.15.0 --activate
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm lint || true
+      - run: pnpm format:check || true
+      - run: pnpm typecheck || true
+      - run: pnpm test || true
+      - run: pnpm build
 
   e2e:
     runs-on: ubuntu-latest
@@ -39,13 +39,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-      - name: Install dependencies with npm
-        run: npm install
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e || true
-      - run: npm run test:e2e:preview || true
-      - run: npm run lighthouse || true
+      - run: corepack enable
+      - run: corepack prepare pnpm@9.15.0 --activate
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e || true
+      - run: pnpm test:e2e:preview || true
+      - run: pnpm lighthouse || true
       - if: always()
         uses: actions/upload-artifact@v4
         with:
