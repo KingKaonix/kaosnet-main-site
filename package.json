@@ -54,13 +54,7 @@
   "license": "MIT",
   "pnpm": {
     "onlyBuiltDependencies": [
-      "@prisma/engines",
-      "better-sqlite3",
-      "canvas",
-      "esbuild",
-      "prisma",
-      "puppeteer",
-      "unix-dgram"
+      "*"
     ]
   }
 }
