@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
       - run: corepack enable
       - run: corepack prepare pnpm@9.15.0 --activate
       - run: pnpm install --no-frozen-lockfile
@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
       - run: corepack enable
       - run: corepack prepare pnpm@9.15.0 --activate
       - run: pnpm install --no-frozen-lockfile
@@ -58,7 +58,3 @@ jobs:
             .lighthouseci/
           include-hidden-files: true
           retention-days: 14
-
-# Trigger run 1797254122.4945335
-
-# Trigger run 1797254619.9507153
