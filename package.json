@@ -51,5 +51,16 @@
     "autoprefixer": "^10.4.20"
   },
   "description": "A Next.js landing-page starter.",
-  "license": "MIT"
+  "license": "MIT",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/engines",
+      "better-sqlite3",
+      "canvas",
+      "esbuild",
+      "prisma",
+      "puppeteer",
+      "unix-dgram"
+    ]
+  }
 }
