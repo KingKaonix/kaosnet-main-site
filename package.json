@@ -36,19 +36,20 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.0.0",
     "@testing-library/user-event": "^14.0.0",
     "@types/better-sqlite3": "^7.6.11",
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
+    "autoprefixer": "^10.4.20",
     "cross-env": "^7.0.3",
     "jsdom": "^25.0.1",
+    "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2",
-    "vitest": "^2.1.8",
-    "postcss": "^8.4.49",
-    "autoprefixer": "^10.4.20"
+    "vitest": "^2.1.8"
   },
   "description": "A Next.js landing-page starter.",
   "license": "MIT",
