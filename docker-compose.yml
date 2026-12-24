@@ -49,6 +49,8 @@ services:
       NURTURE_TOKEN_SECRET: ${NURTURE_TOKEN_SECRET:-}
       NURTURE_CRON_SECRET: ${NURTURE_CRON_SECRET:-}
       ENABLE_VERCEL_ANALYTICS: ${ENABLE_VERCEL_ANALYTICS:-false}
+      # Chat backend (OpenAI proxy) - key must be set on deployment environment
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
     volumes:
       - app-data:/data
     restart: unless-stopped
