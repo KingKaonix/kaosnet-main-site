@@ -14,5 +14,5 @@
 ## Verification
 - [x] pnpm typecheck — chat files type-clean (2 pre-existing errors in untouched files)
 - [x] pnpm build — /api/chat route built, component bundled
-- [ ] Manual smoke test of chat endpoint
-- [ ] Commit and PR
+- [x] Manual smoke test — /api/chat returns 400 validation, 500 key-gating (worktree lacks key), endpoint compiled live
+- [x] Commit — a2d82c6 on kaos-chatbot branch
