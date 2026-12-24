@@ -7,7 +7,6 @@ import { LuminaryIntegrations } from '@/components/luminary/Integrations'
 import { LuminaryClient } from '@/components/luminary/LuminaryClient'
 import { LuminaryPricing } from '@/components/luminary/Pricing'
 import { LuminaryTestimonials } from '@/components/luminary/Testimonials'
-import { TemplateGenerator } from '@/components/template-generator'
 import { createMetadata } from '@/lib/metadata'
 
 import { LogoTicker } from './LogoTicker'
@@ -50,7 +49,6 @@ export default function Home() {
         aria-label="Section divider"
       />
       <LuminaryFAQ />
-      <TemplateGenerator />
       <LuminaryFooter />
       <LuminaryClient />
     </>

@@ -10,7 +10,7 @@ export const headerNav: NavLink[] = [
   { label: 'Services', href: '/#features' },
   { label: 'About', href: '/#how-it-works' },
   { label: 'Rankings', href: '/rankings' },
-  { label: 'Template Generator', href: '/#template-generator' },
+  { label: 'Free Site Generator', href: '/generate-template' },
   { label: 'FAQ', href: '/#faq' },
 ]
 
