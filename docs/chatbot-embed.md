@@ -75,3 +75,23 @@ pnpm build
 ```
 
 Then smoke-test `/api/chat` with a POST of `{ "messages": [{ "role": "user", "content": "hello" }], "site": "Kaos Digital" }`.
+
+## Server-side configuration
+
+The chat API route reads three environment variables at runtime (never exposed to the browser):
+
+| Variable | Default | Description |
+|---|---|---|
+| `OPENAI_API_KEY` | (required) | Your Omniroute / OpenAI-compatible API key |
+| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | Base URL for the chat completions endpoint |
+| `OPENAI_MODEL` | `gpt-4o-mini` | Model ID used for chat completions |
+
+For Kaosnet on Omniroute, set these on your deployment environment:
+
+```
+OPENAI_API_KEY=<your Omniroute key>
+OPENAI_BASE_URL=https://api.kaosnet.org/v1
+OPENAI_MODEL=kaosnet
+```
+
+Never commit `OPENAI_API_KEY` to version control. It must stay server-side.

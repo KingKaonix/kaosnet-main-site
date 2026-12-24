@@ -27,17 +27,28 @@ export async function POST(req: Request) {
       )
     }
 
+    const baseUrl =
+      typeof process.env.OPENAI_BASE_URL === 'string' &&
+      process.env.OPENAI_BASE_URL.trim().length > 0
+        ? process.env.OPENAI_BASE_URL.trim().replace(/\/+$/, '')
+        : 'https://api.openai.com/v1'
+    const model =
+      typeof process.env.OPENAI_MODEL === 'string' &&
+      process.env.OPENAI_MODEL.trim().length > 0
+        ? process.env.OPENAI_MODEL.trim()
+        : 'gpt-4o-mini'
+
     const siteName =
       typeof site === 'string' && site.trim() ? site.trim() : 'this website'
 
-    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    const res = await fetch(`${baseUrl}/chat/completions`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'gpt-4o-mini',
+        model,
         temperature: 0.5,
         messages: [
           { role: 'system', content: SYSTEM_PROMPT_TEMPLATE(siteName) },
