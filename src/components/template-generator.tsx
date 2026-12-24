@@ -267,8 +267,7 @@ export function TemplateGenerator() {
                   <iframe
                     className="w-full h-full border-0 bg-[#0f1115]"
                     title="Template preview"
-                    // eslint-disable-next-line react/no-danger
-                    dangerouslySetInnerHTML={{ __html: templateToHtml(activeCode) }}
+                    srcDoc={templateToHtml(activeCode)}
                     sandbox="allow-same-origin allow-scripts"
                     loading="eager"
                   />

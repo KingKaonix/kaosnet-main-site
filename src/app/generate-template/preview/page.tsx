@@ -79,8 +79,7 @@ export default function TemplatePreviewPage() {
       </header>
 
       <div className="flex-1 overflow-auto bg-[#0f1115]">
-        {/* eslint-disable-next-line react/no-danger */}
-        <iframe className="w-full h-full border-0" title="Template preview" dangerouslySetInnerHTML={{ __html: html }} />
+        <iframe className="w-full h-full border-0" title="Template preview" srcDoc={html} />
       </div>
     </div>
   )

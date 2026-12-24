@@ -10,7 +10,7 @@ export const metadata = createMetadata({
 
 export default function GenerateTemplatePage() {
   return (
-    <main id="main">
+    <main id="main" className="pt-24">
       <LuminaryClient />
       <TemplateGenerator />
     </main>
