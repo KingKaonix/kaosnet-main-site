@@ -73,7 +73,7 @@ export function TemplateGenerator() {
   }
 
   return (
-    <section className="relative overflow-hidden">
+    <section id="template-generator" className="relative overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto pt-20 pb-24 px-6 sm:px-8 lg:px-12">
         <div className="max-w-3xl mx-auto text-center mb-16">
           <h2 className="text-[1.5rem] font-[500] tracking-[0.08em] text-[var(--accent)] uppercase mb-3">
