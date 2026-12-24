@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:20-bookworm-slim AS base
+FROM node:24-bookworm-slim AS base
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
 RUN corepack enable && corepack prepare pnpm@9.15.0 --activate
@@ -22,15 +22,30 @@ ENV NODE_ENV=production
 # DATABASE_URL is needed at build only if code imports prisma client generated at build time;
 # this app uses better-sqlite3 directly and schema.prisma is present but not wired to runtime.
 ARG DATABASE_URL="file:./dev.db"
+ARG SITE_URL="http://localhost:3006"
+ARG SITE_ENV=""
+ARG NEXT_PUBLIC_APP_URL="http://localhost:3006"
+ARG NEXT_PUBLIC_CALCOM_URL=""
+ARG NEXT_PUBLIC_CALCOM_DISCOVERY_EVENT_TYPE_ID=""
+ARG NEXT_PUBLIC_CALCOM_DELIVERY_EVENT_TYPE_ID=""
+ARG NEXT_PUBLIC_ADMIN_API_TOKEN=""
 ENV DATABASE_URL=$DATABASE_URL
+ENV SITE_URL=$SITE_URL
+ENV SITE_ENV=$SITE_ENV
+ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL
+ENV NEXT_PUBLIC_CALCOM_URL=$NEXT_PUBLIC_CALCOM_URL
+ENV NEXT_PUBLIC_CALCOM_DISCOVERY_EVENT_TYPE_ID=$NEXT_PUBLIC_CALCOM_DISCOVERY_EVENT_TYPE_ID
+ENV NEXT_PUBLIC_CALCOM_DELIVERY_EVENT_TYPE_ID=$NEXT_PUBLIC_CALCOM_DELIVERY_EVENT_TYPE_ID
+ENV NEXT_PUBLIC_ADMIN_API_TOKEN=$NEXT_PUBLIC_ADMIN_API_TOKEN
 RUN pnpm run build
 
-FROM node:20-bookworm-slim AS runner
+FROM node:24-bookworm-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV PORT=3000
+ENV PORT=3006
 ENV HOSTNAME=0.0.0.0
+ENV DATABASE_PATH=/data/dev.db
 
 # Runtime libs for canvas
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -45,9 +60,9 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
-# App reads/writes SQLite at /app/dev.db (process.cwd()). Make /app writable for the db file.
-RUN chown nextjs:nodejs /app
+# App reads/writes SQLite at DATABASE_PATH (defaults to /app/dev.db). Keep /app and /data writable.
+RUN mkdir -p /data && chown nextjs:nodejs /app /data
 
 USER nextjs
-EXPOSE 3000
+EXPOSE 3006
 CMD ["node", "server.js"]

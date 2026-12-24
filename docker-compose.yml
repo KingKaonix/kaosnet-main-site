@@ -1,0 +1,63 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        DATABASE_URL: ${DATABASE_URL:-file:/data/dev.db}
+        SITE_URL: ${SITE_URL:-http://localhost:3006}
+        SITE_ENV: ${SITE_ENV:-}
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3006}
+        NEXT_PUBLIC_CALCOM_URL: ${NEXT_PUBLIC_CALCOM_URL:-}
+        NEXT_PUBLIC_CALCOM_DISCOVERY_EVENT_TYPE_ID: ${NEXT_PUBLIC_CALCOM_DISCOVERY_EVENT_TYPE_ID:-}
+        NEXT_PUBLIC_CALCOM_DELIVERY_EVENT_TYPE_ID: ${NEXT_PUBLIC_CALCOM_DELIVERY_EVENT_TYPE_ID:-}
+        NEXT_PUBLIC_ADMIN_API_TOKEN: ${NEXT_PUBLIC_ADMIN_API_TOKEN:-}
+    ports:
+      - "${PORT:-3006}:${PORT:-3006}"
+    environment:
+      NODE_ENV: production
+      PORT: ${PORT:-3006}
+      HOSTNAME: 0.0.0.0
+      # Site / SEO
+      SITE_URL: ${SITE_URL:-http://localhost:3006}
+      SITE_ENV: ${SITE_ENV:-}
+      # Database (SQLite file; mount /data for persistence)
+      DATABASE_PATH: ${DATABASE_PATH:-/data/dev.db}
+      DATABASE_URL: ${DATABASE_URL:-file:/data/dev.db}
+      # App config
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3006}
+      NEXT_PUBLIC_CALCOM_URL: ${NEXT_PUBLIC_CALCOM_URL:-}
+      CALCOM_URL: ${CALCOM_URL:-}
+      CALCOM_API_KEY: ${CALCOM_API_KEY:-}
+      CALCOM_EVENT_TYPE_ID: ${CALCOM_EVENT_TYPE_ID:-}
+      NEXT_PUBLIC_CALCOM_DISCOVERY_EVENT_TYPE_ID: ${NEXT_PUBLIC_CALCOM_DISCOVERY_EVENT_TYPE_ID:-}
+      NEXT_PUBLIC_CALCOM_DELIVERY_EVENT_TYPE_ID: ${NEXT_PUBLIC_CALCOM_DELIVERY_EVENT_TYPE_ID:-}
+      # Email / leads / integrations
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-console}
+      EMAIL_FROM: ${EMAIL_FROM:-noreply@county-rankings.com}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      SERPAPI_KEY: ${SERPAPI_KEY:-}
+      SEO_API_PROVIDER: ${SEO_API_PROVIDER:-dataforseo}
+      SEO_API_KEY: ${SEO_API_KEY:-}
+      GBP_API_KEY: ${GBP_API_KEY:-}
+      TARGET_COUNTIES: ${TARGET_COUNTIES:-carbon-county,utah-county,emery-county}
+      # Stripe / admin / analytics / nurture
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      NEXT_PUBLIC_ADMIN_API_TOKEN: ${NEXT_PUBLIC_ADMIN_API_TOKEN:-}
+      ADMIN_API_TOKEN: ${ADMIN_API_TOKEN:-}
+      NURTURE_TOKEN_SECRET: ${NURTURE_TOKEN_SECRET:-}
+      NURTURE_CRON_SECRET: ${NURTURE_CRON_SECRET:-}
+      ENABLE_VERCEL_ANALYTICS: ${ENABLE_VERCEL_ANALYTICS:-false}
+    volumes:
+      - app-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:' + (process.env.PORT||3006) + '/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  app-data:
