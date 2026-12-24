@@ -88,13 +88,13 @@ export function ChatWidget() {
 
       {open && (
         <div
-          className="fixed inset-0 z-40 flex items-end justify-end p-4"
+          className="fixed bottom-0 right-0 z-40 flex items-end justify-end p-4"
           role="dialog"
           aria-modal="true"
           aria-label="Chat"
         >
           <div
-            className="fixed inset-0 bg-black/20 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-black/20 transition-opacity"
             onClick={() => setOpen(false)}
             aria-hidden="true"
           />
