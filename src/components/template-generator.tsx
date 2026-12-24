@@ -9,7 +9,6 @@ import {
   ArrowRightIcon,
   DownloadIcon,
   PlayIcon,
-  XIcon,
   RefreshCcwIcon,
 } from 'lucide-react'
 
@@ -22,7 +21,6 @@ export function TemplateGenerator() {
   const [refinedCode, setRefinedCode] = useState('')
   const [loading, setLoading] = useState(false)
   const [refining, setRefining] = useState(false)
-  const [previewOpen, setPreviewOpen] = useState(false)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const refineRef = useRef<HTMLTextAreaElement>(null)
 
@@ -111,6 +109,12 @@ export function TemplateGenerator() {
     a.click()
     document.body.removeChild(a)
     URL.revokeObjectURL(url)
+  }
+
+  const openFullPreview = () => {
+    if (!activeCode.trim()) return
+    ;(window as any).__templatePreviewCode = activeCode
+    window.open(`${window.location.origin}/generate-template/preview`, '_blank')
   }
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -260,18 +264,11 @@ export function TemplateGenerator() {
             >
               {activeCode ? (
                 <>
-                  <div className="absolute inset-0 flex items-center justify-center p-10 text-center">
-                    <div className="w-12 h-12 rounded-full border border-[var(--panel-border)] flex items-center justify-center mb-3 text-[var(--slate-warm)]">
-                      <DownloadIcon className="w-6 h-6" />
-                    </div>
-                    <p className="text-[12px] font-[400] text-[var(--slate-warm)]">
-                      Your generated template appears here
-                    </p>
-                  </div>
                   <iframe
-                    className="absolute inset-0 w-full h-full border-0 opacity-0 transition-opacity duration-300"
+                    className="w-full h-full border-0 bg-[#0f1115]"
                     title="Template preview"
-                    srcDoc={previewDoc(activeCode)}
+                    // eslint-disable-next-line react/no-danger
+                    dangerouslySetInnerHTML={{ __html: templateToHtml(activeCode) }}
                     sandbox="allow-same-origin allow-scripts"
                     loading="eager"
                   />
@@ -300,7 +297,7 @@ export function TemplateGenerator() {
                 Download Template
               </Button>
               <Button
-                onClick={() => setPreviewOpen(true)}
+                onClick={() => openFullPreview()}
                 disabled={!activeCode.trim()}
                 variant="outline"
                 className={cn(
@@ -320,40 +317,35 @@ export function TemplateGenerator() {
           </p>
         </div>
       </div>
-
-      {previewOpen && activeCode && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--base-deep)]/80 backdrop-blur-sm p-4"
-          onClick={() => setPreviewOpen(false)}
-          aria-hidden="true"
-        >
-          <div
-            className="relative z-[101] w-full max-w-5xl max-h-[90vh] bg-[var(--panel-bg)] border border-[var(--panel-border)] rounded-[2.25rem] shadow-2xl overflow-hidden flex flex-col backdrop-blur-sm"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between p-6 border-b border-[var(--panel-border)] bg-[var(--panel-bg)]">
-              <h3 className="text-[11px] font-[600] uppercase tracking-[0.15em] text-[var(--ivory)]">
-                Full Template Preview
-              </h3>
-              <Button variant="ghost" size="icon-sm" onClick={() => setPreviewOpen(false)} aria-label="Close Preview">
-                <XIcon className="size-4" />
-              </Button>
-            </div>
-            <div className="flex-1 overflow-auto p-0">
-              <iframe
-                className="w-full h-full border-0"
-                title="Full template preview"
-                srcDoc={previewDoc(activeCode)}
-                sandbox="allow-same-origin allow-scripts"
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   )
 }
 
-function previewDoc(code: string): string {
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Template Preview</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"><style>body{background:var(--base-deep,#0f1115);color:var(--ivory,#e5e7eb);font-family:"Montserrat",system-ui,sans-serif}</style></head><body>${code}</body></html>`
+function templateToHtml(code: string): string {
+  // Strip JSX/TSX directives and imports so the Next.js source renders as HTML.
+  let html = code
+    .replace(/^['"]use client['"]\s*;?\s*\n?/m, '')
+    .replace(
+      /^(import\s+['"][^'"]+['"]\s*(?:from\s+['"][^'"]+['"]\s*)?;?\s*\n?)+/m,
+      '',
+    )
+    .replace(/export default function\s+\w+\s*\([^)]*\)\s*\{/, '')
+    .replace(/\}\s*$/, '')
+
+  // Extract the JSX returned by the component (between the first 'return (' ... ')').
+  const returnMatch = html.match(/return\s*\(([\s\S]*)\)\s*;?\s*$/m)
+  const jsx = returnMatch ? returnMatch[1] : html
+
+  // Minimal JSX -> HTML conversion for preview rendering.
+  html = jsx
+    // Self-closing tags with no children
+    .replace(/<([A-Za-z][A-Za-z0-9]*)\s*\/?>/g, '<$1></$1>')
+    // className -> class
+    .replace(/className=/g, 'class=')
+    // Remove remaining JSX braces interpolation (keep text only)
+    .replace(/\{[^}]*\}/g, '')
+    // Remove event handlers
+    .replace(/\s*(on[A-Za-z]+)=["'][^"']*["']/g, '')
+
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Template Preview</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"><style>body{background:#0f1115;color:#e5e7eb;font-family:"Montserrat",system-ui,sans-serif}</style></head><body>${html}</body></html>`
 }
