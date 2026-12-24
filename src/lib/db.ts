@@ -2,7 +2,7 @@ import { join } from 'node:path'
 
 import Database from 'better-sqlite3'
 
-const dbPath = join(process.cwd(), 'dev.db')
+const dbPath = process.env.DATABASE_PATH ?? join(process.cwd(), 'dev.db')
 const db = new Database(dbPath)
 
 db.pragma('journal_mode = WAL')
