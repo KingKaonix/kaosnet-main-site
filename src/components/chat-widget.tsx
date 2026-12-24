@@ -94,12 +94,13 @@ export function ChatWidget() {
           aria-label="Chat"
         >
           <div
-            className="fixed inset-0 bg-black/20 transition-opacity"
+            className="fixed inset-0 bg-black/20 transition-opacity z-40"
             onClick={() => setOpen(false)}
             aria-hidden="true"
           />
           <div
-            className="w-full max-w-md h-[600px] bg-card border border-border rounded-2xl shadow-xl flex flex-col"
+            className="w-full max-w-md h-[600px] bg-card border border-border rounded-2xl shadow-xl flex flex-col z-[41]"
+            onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between p-4 border-b border-border bg-card">
               <h2 className="text-lg font-medium text-foreground">Chat</h2>
