@@ -5,6 +5,7 @@ import './globals.css'
 import './luminary.css'
 import { LuminaryNavigation } from '@/components/luminary/Navigation'
 import { createMetadata } from '@/lib/metadata'
+import { ChatWidget } from '@/components/chat-widget'
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -64,6 +65,7 @@ export default function RootLayout({
 
         <LuminaryNavigation />
         <main id="main">{children}</main>
+        <ChatWidget />
 
         {/* Vercel Analytics - only in production */}
         {process.env.VERCEL_ENV === 'production' && process.env.ENABLE_VERCEL_ANALYTICS === 'true'
