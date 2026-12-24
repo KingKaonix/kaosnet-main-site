@@ -22,7 +22,7 @@ export function LuminaryNavigation() {
     { href: '#features', label: 'Products' },
     { href: '#how-it-works', label: 'How It Works' },
     { href: '#pricing', label: 'Pricing' },
-    { href: '#template-generator', label: 'Template Generator' },
+    { href: '/generate-template', label: 'Free Site Generator' },
     { href: '#faq', label: 'FAQ' },
   ]
 
@@ -31,7 +31,7 @@ export function LuminaryNavigation() {
     { href: '#features', label: 'Products', index: '02' },
     { href: '#how-it-works', label: 'How It Works', index: '03' },
     { href: '#pricing', label: 'Pricing', index: '04' },
-    { href: '#template-generator', label: 'Template Generator', index: '05' },
+    { href: '/generate-template', label: 'Free Site Generator', index: '05' },
     { href: '#faq', label: 'FAQ', index: '06' },
     { href: '#contact', label: 'Contact', index: '07' },
   ]
