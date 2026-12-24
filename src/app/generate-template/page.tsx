@@ -1,4 +1,5 @@
 import { TemplateGenerator } from '@/components/template-generator'
+import { LuminaryClient } from '@/components/luminary/LuminaryClient'
 import { createMetadata } from '@/lib/metadata'
 
 export const metadata = createMetadata({
@@ -10,6 +11,7 @@ export const metadata = createMetadata({
 export default function GenerateTemplatePage() {
   return (
     <main id="main">
+      <LuminaryClient />
       <TemplateGenerator />
     </main>
   )
