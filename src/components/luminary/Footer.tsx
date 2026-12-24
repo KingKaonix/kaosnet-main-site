@@ -35,12 +35,6 @@ export function LuminaryFooter() {
             <a href="https://github.com/KingKaonix" target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
-            <span className="luminary-footer-credit">
-              Design:{' '}
-              <a href="https://templatemo.com" target="_blank" rel="nofollow">
-                TemplateMo (Luminary)
-              </a>
-            </span>
           </div>
         </div>
       </div>
