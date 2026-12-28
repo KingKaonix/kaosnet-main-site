@@ -1,4 +1,4 @@
-import { RouteIcon } from 'lucide-react'
+import { RouteIcon } from 'lucide-svelte'
 
 export type StepVisual = 'clone' | 'content' | 'preset' | 'deploy'
 

@@ -1,13 +1,29 @@
-import '@testing-library/jest-dom/vitest'
-import { cleanup } from '@testing-library/react'
 import { afterEach, vi } from 'vitest'
+
+// Stand-in icon component for tests that never render icons.
+const Icon = () => ({ className: 'lucide-icon', style: {} })
+
+// lucide-svelte ships Svelte components vitest cannot transform. Content tests only
+// assert text, never render icons, so every icon resolves to a stand-in component.
+vi.mock('lucide-svelte', () => ({
+  Icon,
+  AArrowDown: Icon,
+  AArrowUp: Icon,
+  AppWindowIcon: Icon,
+  BotIcon: Icon,
+  BookOpenCheckIcon: Icon,
+  CalendarClockIcon: Icon,
+  GlobeIcon: Icon,
+  HandshakeIcon: Icon,
+  MessageCircleQuestionIcon: Icon,
+  RouteIcon: Icon,
+  StarIcon: Icon,
+}))
 
 // next/font only runs inside the Next compiler, so tests get a stand-in with the same shape.
 vi.mock('next/font/google', () => ({
   Syne: () => ({ className: 'font-syne', style: { fontFamily: 'Syne' } }),
 }))
-
-function noop() {}
 
 // jsdom lacks these browser APIs, which next-themes and Base UI reach for.
 vi.stubGlobal(
@@ -22,14 +38,13 @@ vi.stubGlobal('matchMedia', (query: string) => ({
   matches: false,
   media: query,
   onchange: null,
-  addEventListener: noop,
-  removeEventListener: noop,
-  addListener: noop,
-  removeListener: noop,
+  addEventListener: () => {},
+  removeEventListener: () => {},
+  addListener: () => {},
+  removeListener: () => {},
   dispatchEvent: () => false,
 }))
 
 afterEach(() => {
-  cleanup()
   vi.restoreAllMocks()
 })

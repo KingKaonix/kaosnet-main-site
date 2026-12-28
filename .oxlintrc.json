@@ -1,13 +1,10 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "jsPlugins": ["@shadcn/lint"],
+  "jsPlugins": [],
   "plugins": [
     "import",
-    "jsx-a11y",
-    "nextjs",
     "oxc",
     "promise",
-    "react",
     "typescript",
     "unicorn",
     "vitest"
@@ -38,80 +35,14 @@
       }
     ],
     "typescript/no-explicit-any": "error",
-    "react/rules-of-hooks": "error",
-    "react/exhaustive-deps": "warn",
-    "react/only-export-components": [
-      "warn",
-      {
-        "allowConstantExport": true
-      }
-    ],
-    "react/jsx-key": "error",
-    "react/no-array-index-key": "warn",
-    "react/react-in-jsx-scope": "off",
     "import/no-unassigned-import": "off",
     "unicorn/prefer-node-protocol": "error",
-    "jsx-a11y/prefer-tag-over-role": "off",
-    "shadcn/no-restyle": "error",
-    "shadcn/no-raw-colors": "error",
-    "shadcn/no-arbitrary-values": "error",
-    "shadcn/no-unknown-classes": "error",
-    "shadcn/require-static-classes": "error",
-    "shadcn/no-inline-styles": "error",
     "import/no-named-as-default-member": "off"
   },
-  "overrides": [
-    {
-      "files": ["src/components/blocks/**"],
-      "rules": {
-        "shadcn/no-restyle": "off",
-        "shadcn/no-raw-colors": "off",
-        "shadcn/no-arbitrary-values": "off",
-        "shadcn/require-static-classes": "off",
-        "shadcn/no-inline-styles": "off",
-        "react/only-export-components": "off",
-        "react/no-array-index-key": "off",
-        "jsx-a11y/anchor-is-valid": "off",
-        "jsx-a11y/control-has-associated-label": "off"
-      }
-    },
-    {
-      "files": ["src/components/icons.tsx"],
-      "rules": {
-        "shadcn/no-raw-colors": "off"
-      }
-    },
-    {
-      "files": ["src/app/**"],
-      "rules": {
-        "react/only-export-components": "off"
-      }
-    },
-    {
-      "files": ["src/lib/og.tsx"],
-      "rules": {
-        "shadcn/no-inline-styles": "off",
-        "shadcn/no-raw-colors": "off",
-        "nextjs/no-img-element": "off"
-      }
-    },
-    {
-      "files": [
-        "src/components/luminary/**",
-        "src/app/LogoTicker.tsx",
-        "src/app/layout.tsx",
-        "src/app/page.tsx"
-      ],
-      "rules": {
-        "shadcn/no-unknown-classes": "off",
-        "shadcn/no-raw-colors": "off",
-        "shadcn/no-arbitrary-values": "off",
-        "shadcn/require-static-classes": "off"
-      }
-    }
-  ],
   "ignorePatterns": [
     ".next/**",
+    ".svelte-kit/**",
+    ".svelte/**",
     "next-env.d.ts",
     "src/components/ui/**",
     ".claude/skills/**",

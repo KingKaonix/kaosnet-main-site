@@ -51,15 +51,7 @@
     "node": ">=24.0.0"
   },
   "pnpm": {
-    "onlyBuiltDependencies": [
-      "@prisma/engines",
-      "better-sqlite3",
-      "canvas",
-      "esbuild",
-      "prisma",
-      "puppeteer",
-      "unix-dgram"
-    ]
+    "onlyBuiltDependencies": []
   },
   "packageManager": "pnpm@9.15.0",
   "description": "Kaos Digital - AI & IT Systems for Local Business",

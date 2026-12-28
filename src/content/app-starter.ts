@@ -1,4 +1,4 @@
-import { AppWindowIcon } from 'lucide-react'
+import { AppWindowIcon } from 'lucide-svelte'
 
 import appStarterDark from '@/content/images/app-starter-dark.webp'
 import appStarterLight from '@/content/images/app-starter-light.webp'

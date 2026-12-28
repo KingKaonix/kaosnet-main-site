@@ -1,4 +1,5 @@
-import { GlobeIcon, CalendarClockIcon, BotIcon, StarIcon, type LucideIcon } from 'lucide-react'
+import { GlobeIcon, CalendarClockIcon, BotIcon, StarIcon, type Icon } from 'lucide-svelte'
+type LucideIcon = typeof Icon
 
 export const cta = {
   eyebrow: { lead: 'Hands-On', emphasis: 'Consulting' },

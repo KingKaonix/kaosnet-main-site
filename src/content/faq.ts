@@ -1,9 +1,9 @@
-import { MessageCircleQuestionMarkIcon } from 'lucide-react'
+import { MessageCircleQuestionIcon } from 'lucide-svelte'
 
 export type Faq = { question: string; answer: string }
 
 export const faq = {
-  eyebrow: { icon: MessageCircleQuestionMarkIcon, lead: 'Questions', emphasis: 'Answered' },
+  eyebrow: { icon: MessageCircleQuestionIcon, lead: 'Questions', emphasis: 'Answered' },
   title: 'Questions & Answers',
   description: 'What Kaos Digital offers and how we work with local businesses.',
   contact: {

@@ -5,7 +5,8 @@
   - [x] t1.1 SvelteKit scaffold + package.json (remove Next.js/React/purged deps)
   - [x] t1.2 TypeScript strict + tsconfig (Svelte)
   - [x] t1.3 Tailwind CSS + postcss + design tokens
-  - [ ] t1.4 Drizzle ORM + PostgreSQL + migrations scaffold
+  - [x] t1.3 Tailwind CSS + postcss + design tokens
+- [ ] t1.4 Drizzle ORM + PostgreSQL + migrations scaffold (in progress)
   - [ ] t1.5 Better Auth setup
   - [ ] t1.6 Orgs/members/roles tenancy scaffold
   - [ ] t1.7 Postgres-backed job queue scaffold

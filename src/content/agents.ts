@@ -1,4 +1,5 @@
-import { BookOpenCheckIcon, BotIcon, HandshakeIcon, type LucideIcon } from 'lucide-react'
+import { BookOpenCheckIcon, BotIcon, HandshakeIcon, type Icon } from 'lucide-svelte'
+type LucideIcon = typeof Icon
 
 export const agents = {
   eyebrow: { icon: HandshakeIcon, lead: 'Built For', emphasis: 'Local Business' },
