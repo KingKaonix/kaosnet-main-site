@@ -23,7 +23,6 @@
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.2",
     "lucide-svelte": "^0.469.0",
-    "pg": "^8.13.0",
     "postgres": "^3.4.0",
     "tailwind-merge": "^2.6.0"
   },
