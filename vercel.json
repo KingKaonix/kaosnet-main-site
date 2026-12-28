@@ -1,9 +1,0 @@
-{
-  "crons": [
-    { "path": "/api/cron/monthly-snapshot", "schedule": "0 0 1 * *" },
-    { "path": "/api/cron/scheduling-poll", "schedule": "*/10 * * * *" }
-  ],
-  "functions": {
-    "src/app/api/**/*.ts": { "maxDuration": 60 }
-  }
-}
