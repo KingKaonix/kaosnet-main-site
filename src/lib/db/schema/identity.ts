@@ -1,6 +1,10 @@
-// Identity domain tables (Phase 1).
-// Accounts, users, sessions, and authentication identity.
-// kept framework-agnostic; consumed by Better Auth in Phase 2.
+// Identity domain tables (plan §7 Phase 0).
+//
+// `accounts` is the org (tenant) table for the tenancy model ("Orgs + members
+// + roles"). Better Auth's own models (user, session, account, verification)
+// live in ./auth.ts; the singular `account` table there is Better Auth's
+// credential model and is unrelated to these orgs. Domain tables (flywheel,
+// products, billing, jobs) scope rows to orgs via `account_id`.
 
 import { pgTable, uuid, text, timestamp, boolean, index } from 'drizzle-orm/pg-core'
 
@@ -16,42 +20,5 @@ export const accounts = pgTable(
   },
   (table) => ({
     slugIdx: index('accounts_slug_idx').on(table.slug),
-  }),
-)
-
-export const users = pgTable(
-  'users',
-  {
-    id: uuid('id').primaryKey().defaultRandom(),
-    accountId: uuid('account_id')
-      .notNull()
-      .references(() => accounts.id, { onDelete: 'cascade' }),
-    email: text('email').notNull().unique(),
-    name: text('name').notNull(),
-    avatarUrl: text('avatar_url'),
-    emailVerified: boolean('email_verified').notNull().default(false),
-    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
-  },
-  (table) => ({
-    accountIdx: index('users_account_id_idx').on(table.accountId),
-    emailIdx: index('users_email_idx').on(table.email),
-  }),
-)
-
-export const sessions = pgTable(
-  'sessions',
-  {
-    id: uuid('id').primaryKey().defaultRandom(),
-    userId: uuid('user_id')
-      .notNull()
-      .references(() => users.id, { onDelete: 'cascade' }),
-    token: text('token').notNull().unique(),
-    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
-    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-  },
-  (table) => ({
-    userIdx: index('sessions_user_id_idx').on(table.userId),
-    tokenIdx: index('sessions_token_idx').on(table.token),
   }),
 )

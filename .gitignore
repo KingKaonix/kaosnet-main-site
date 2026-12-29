@@ -46,3 +46,7 @@ next-env.d.ts
 # mockup / deploy configs
 leadpage-mockup.html
 netlify.toml
+
+# plan §7: never commit the local db or the agent workspace
+dev.db
+/.agent-workspace/

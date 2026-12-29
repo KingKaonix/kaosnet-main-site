@@ -1,7 +1,9 @@
 // Database schema for the Kaosnet rebuild.
-// Domains (plan.md §5.3): identity, flywheel, products, billing, jobs.
-// Phase 1 defines each domain's tables; this file aggregates them here.
+// Domains (plan §7): auth (Better Auth models), identity (tenancy orgs),
+// flywheel, products, billing, jobs. This file aggregates them; the Drizzle
+// client and the Better Auth adapter both consume it.
 
+export * from './schema/auth'
 export * from './schema/identity'
 export * from './schema/flywheel'
 export * from './schema/products'
