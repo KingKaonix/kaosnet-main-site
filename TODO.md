@@ -31,14 +31,30 @@
 - [x] Gates: typecheck clean, lint 0/0 (64 files), 50/50 tests, build ✔
 - [x] Runtime verified vs throwaway Postgres 17: full chain 0000→0002 applies on a fresh DB (24 tables); role-delete `restrict` enforced; org delete cascades members+invitations; global roles survive
 - Note: drizzle-kit 0.31 prompts interactively (no TTY) when one generate has both drops and creates; worked around with two tool-generated migrations (creates first, drop-only second)
-- Note: tenancy lib rewiring (`members.ts` off the `user.accountId` stopgap onto the real tables) deferred to Phase 2 API framework per plan staging
+- Note: tenancy lib rewiring (`members.ts` off the `user.accountId` stopgap onto the real tables) deferred to Phase 2 API framework per plan staging (done in Phase 2)
+
+## Active — Phase 2: versioned API framework + AI chatbot (plan §7)
+
+- [x] API framework: `src/lib/api/` — error envelope (`ApiError` + code→status map), response envelope, SSE frame parser/formatter (chunk-boundary safe), Better Auth session + org-membership resolver (`requireSessionMembership`, role hierarchy), org-scoping helpers
+- [x] Versioned routes: `GET /api/v1` (machine-readable catalog), `GET /api/v1/me` (session + memberships), `POST /api/v1/chat` (visitor chat, org-scoped public, CORS `*`, SSE stream delta/tool/done/error), `GET /api/v1/chat/conversations` + `GET /api/v1/chat/conversations/:id` (member, org-scoped)
+- [x] OmniRoute client: `src/lib/ai/omniroute.ts` — OpenAI-compatible `/v1/chat/completions` streaming with fragmented tool-call accumulation, `DONE` sentinel handling, env config (`OPENAI_API_KEY`/`OPENAI_BASE_URL`/`OPENAI_MODEL`)
+- [x] Chatbot agent: `src/lib/chatbot/agent.ts` — server-owned conversation history, tool loop (`MAX_TOOL_ITERATIONS = 4`), tools: `capture_lead` (leads row), `book_appointment` (alerts row type `appointment_request`), `escalate` (alerts row type `escalation`), `show_case_study` (kept testimonials as social proof); `src/lib/chatbot/tools.ts` argument validation; `src/lib/chatbot/persistence.ts` org-namespaced tables
+- [x] Chatbot schema: `chatbot_conversations` + `chatbot_messages` (org-scoped, toolCalls audit jsonb), migration `0003_phase2-chatbot` (DDL-only; re-run confirms no schema changes)
+- [x] Rebuilt chat widget: `src/lib/chatbot/chat-widget.svelte` (Svelte 5 runes; SSE consumer; visitor id in localStorage; a11y-clean) + demo page `/chat?orgId=...`
+- [x] Plugin context seam: `src/lib/plugins/context.ts` — org-bound auth/db/context factory for Phase 3 plugins (role hierarchy checks)
+- [x] Tenancy rewired onto real tables: `members.ts` off the `user.accountId` stopgap onto `members`/`roles`; `isRole` hierarchy in `roles.ts`; role seeding via one multi-row insert
+- [x] API docs: `docs/api-v1.md` (endpoints, envelope, error codes, SSE events, config, embedding)
+- [x] Gates: typecheck clean, lint 0/0 (87 files), 94/94 tests (30 new: SSE parser, tool validation, OmniRoute protocol, plugin context), build ✔
+- [x] Runtime verified vs throwaway Postgres 17 + protocol-faithful mock gateway: full agent loop (streamed deltas → fragmented `capture_lead` tool call → executor wrote lead row → second leg received tool result with leadId → final answer), conversation resume, member endpoints with real Better Auth session (sign-up → membership → `/me`/conversations), error paths (unknown org 404, missing message 400, cross-visitor conversation hijack 404), CORS preflight + ACAO on error responses, `/chat` demo page renders
+- Note: live OmniRoute verification deferred — no gateway credentials in this environment (plan §8 open item); mock verified the exact OpenAI-compatible wire protocol the client speaks
+- Note: Better Auth session tokens are signed (`X.Y`), so hand-seeded `session` rows do not resolve; member-endpoint verification uses the real sign-up flow instead
 
 ## Verification
 
 - [x] pnpm typecheck clean
 - [x] pnpm lint clean (0 warnings / 0 errors)
-- [x] pnpm test passes (8 files, 50 tests)
-- [x] Runtime verified against throwaway Postgres 17 (docker): queue claim/retry/cancel/concurrent-SKIP-LOCKED + auth sign-up/sign-in/session/magic-link (6/6)
+- [x] pnpm test passes (12 files, 94 tests)
+- [x] Runtime verified against throwaway Postgres 17 (docker): queue claim/retry/cancel/concurrent-SKIP-LOCKED + auth sign-up/sign-in/session/magic-link (6/6) + Phase 2 chatbot agent loop, member API, error paths, CORS
 - [x] dev.db NOT committed to git
 
 ## Delivery

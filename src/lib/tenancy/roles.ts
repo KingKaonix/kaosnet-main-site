@@ -2,6 +2,11 @@ export type Role = 'owner' | 'admin' | 'member'
 
 const hierarchy: readonly Role[] = ['owner', 'admin', 'member']
 
+/** Narrow an arbitrary string (e.g. a DB column value) to the Role union. */
+export function isRole(value: string): value is Role {
+  return hierarchy.includes(value as Role)
+}
+
 export function roleHierarchy(): readonly Role[] {
   return hierarchy
 }

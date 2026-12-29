@@ -97,7 +97,11 @@ export async function completeJob(
  * Record a failed attempt. The job is rescheduled with exponential backoff
  * while attempts remain; otherwise it is marked failed for good.
  */
-export async function failJob(jobId: string, runId: string, error: string): Promise<'retried' | 'failed'> {
+export async function failJob(
+  jobId: string,
+  runId: string,
+  error: string,
+): Promise<'retried' | 'failed'> {
   const [job] = await db.select().from(jobs).where(eq(jobs.id, jobId)).limit(1)
   if (!job) {
     throw new Error(`Job ${jobId} not found`)
@@ -109,16 +113,10 @@ export async function failJob(jobId: string, runId: string, error: string): Prom
     .where(eq(jobRuns.id, runId))
   if (shouldRetryJob(job)) {
     const scheduledAt = new Date(Date.now() + nextRetryDelayMs(job.attempts))
-    await db
-      .update(jobs)
-      .set({ status: 'pending', scheduledAt, error })
-      .where(eq(jobs.id, jobId))
+    await db.update(jobs).set({ status: 'pending', scheduledAt, error }).where(eq(jobs.id, jobId))
     return 'retried'
   }
-  await db
-    .update(jobs)
-    .set({ status: 'failed', completedAt, error })
-    .where(eq(jobs.id, jobId))
+  await db.update(jobs).set({ status: 'failed', completedAt, error }).where(eq(jobs.id, jobId))
   return 'failed'
 }
 

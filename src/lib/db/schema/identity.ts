@@ -73,7 +73,10 @@ export const members = pgTable(
   (table) => ({
     accountIdx: index('members_account_id_idx').on(table.accountId),
     userIdx: index('members_user_id_idx').on(table.userId),
-    accountUserUnique: unique('members_account_id_user_id_unique').on(table.accountId, table.userId),
+    accountUserUnique: unique('members_account_id_user_id_unique').on(
+      table.accountId,
+      table.userId,
+    ),
   }),
 )
 
