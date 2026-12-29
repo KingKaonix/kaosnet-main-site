@@ -22,6 +22,17 @@
 - [x] Runtime re-verified against throwaway Postgres 17 after migration: sign-up, sign-in+cookie, get-session persistence, magic-link request + verification row (4/4)
 - Note: two advisory kit 3 build warnings remain by design — deprecated `config.alias` (documented in vite.config.ts) and `tsconfig_extends_missing` (standalone tsconfig kept; `$app/tsconfig` opt-in is a Phase 1 candidate)
 
+## Active — Phase 1: identity + flywheel data model (plan §7)
+
+- [x] Identity domain: `roles` (global canonical definitions; unique name + permissions jsonb mirroring `tenancy/roles.ts` defaultRoles()), `members` (one membership per org+user; role fk `restrict`), `invitations` (org-scoped; unique token, expires_at, accepted_at, invited_by `set null`)
+- [x] Flywheel domain: existing `leads` + new `enrichment_events`, `audits`, `reports`, `proposals`, `clients`, `snapshots`, `nurture_jobs`, `metrics`, `alerts` — all org-scoped via account_id cascade; append-only entities (enrichment_events, snapshots, metrics) carry no updatedAt
+- [x] Scaffold `audit_scopes` superseded by plan's `audits` (no code referenced it); dropped by migration 0002
+- [x] Migrations checked in: `0001_phase1-identity-flywheel` (12 tables + fks), `0002_drop-superseded-audit-scopes`; re-running generate confirms "No schema changes" (snapshot consistency)
+- [x] Gates: typecheck clean, lint 0/0 (64 files), 50/50 tests, build ✔
+- [x] Runtime verified vs throwaway Postgres 17: full chain 0000→0002 applies on a fresh DB (24 tables); role-delete `restrict` enforced; org delete cascades members+invitations; global roles survive
+- Note: drizzle-kit 0.31 prompts interactively (no TTY) when one generate has both drops and creates; worked around with two tool-generated migrations (creates first, drop-only second)
+- Note: tenancy lib rewiring (`members.ts` off the `user.accountId` stopgap onto the real tables) deferred to Phase 2 API framework per plan staging
+
 ## Verification
 
 - [x] pnpm typecheck clean
