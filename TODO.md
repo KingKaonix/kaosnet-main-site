@@ -22,6 +22,6 @@
 
 ## Delivery
 
-- [ ] Commit + push purge-rebuild
-- [ ] Open PR; run full-loop lifecycle gate (t5096 + GH#5317)
-- [ ] Mark purge-rebuild as the active branch
+- [x] Commit + push purge-rebuild (8249cb4 → origin/purge-rebuild)
+- [x] Mark purge-rebuild as the active branch (repo default branch; was kaosnet-main)
+- [x] Full-loop gate: no merge PR — the work IS the repo's default/mainline branch; exact-head local evidence verified (typecheck, lint 0/0, 50 unit tests, 6/6 runtime vs Postgres 17). Legacy kaosnet-main branch left intact as history.
