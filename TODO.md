@@ -12,6 +12,16 @@
 - [x] t1.5 Better Auth setup — `src/lib/auth/` (betterAuth config, drizzle adapter, magic-link sender), generated `src/lib/db/schema/auth.ts` (user/session/account/verification), `/api/auth/[...path]` route, identity.ts reduced to orgs, members rewired to auth `user`
 - [x] t1.7 Postgres-backed job queue scaffold — `src/lib/jobs/` (types, queue with FOR UPDATE SKIP LOCKED claim + exponential-backoff retry policy, worker tick/loop), pure unit tests; consistent initial migration regenerated (13 tables incl. auth models)
 
+## Active — SvelteKit 3.x toolchain migration
+
+- [x] Peer-coherent stack: kit 2→3.7.0, vite 6→8.4.6, plugin-svelte 4→7.4.0, TS 5→6.0.3, adapter-auto 4→10.0.0; svelte 5.63.0 and vitest 4.1.12 already satisfied kit 3 peers; security overrides in pnpm-workspace.yaml kept (kit overrides now no-ops)
+- [x] kit 3 config move: `svelte.config.js` removed; config passed via `sveltekit(...)` plugin in `vite.config.ts` (preprocess, adapter, alias, prerender). kit 3 errors on the config file's presence
+- [x] kit 3 `$lib` removal: sole import migrated to `#lib/auth` via package.json `imports` (runtime) + tsconfig paths (typecheck); vestigial `$lib` tsconfig paths removed. `@/` alias kept (kit-deprecated but documented; 20 files use it)
+- [x] Lazy init so build-time route analysis and DB-less tests import cleanly: `src/lib/db/index.ts` (proxy client, env error on first query) and `src/lib/auth/index.ts` (`getAuth()`; better-auth validates secret at config time)
+- [x] Gates on final head: build ✔, typecheck clean (TS 6), lint 0/0 (64 files), 50/50 tests
+- [x] Runtime re-verified against throwaway Postgres 17 after migration: sign-up, sign-in+cookie, get-session persistence, magic-link request + verification row (4/4)
+- Note: two advisory kit 3 build warnings remain by design — deprecated `config.alias` (documented in vite.config.ts) and `tsconfig_extends_missing` (standalone tsconfig kept; `$app/tsconfig` opt-in is a Phase 1 candidate)
+
 ## Verification
 
 - [x] pnpm typecheck clean

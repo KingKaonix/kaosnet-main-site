@@ -9,10 +9,10 @@
 
 import type { RequestHandler } from '@sveltejs/kit'
 
-import { auth } from '$lib/auth'
+import { getAuth } from '#lib/auth'
 
 function handleAuth({ request }: { request: Request }): Response | Promise<Response> {
-  return auth.handler(request)
+  return getAuth().handler(request)
 }
 
 export const GET: RequestHandler = handleAuth
