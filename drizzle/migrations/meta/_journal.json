@@ -29,6 +29,13 @@
       "when": 1798585176889,
       "tag": "0003_phase2-chatbot",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798586901846,
+      "tag": "0004_phase3-products",
+      "breakpoints": true
     }
   ]
 }

@@ -9,6 +9,7 @@ export type ApiErrorCode =
   | 'forbidden'
   | 'not_found'
   | 'conflict'
+  | 'payment_required'
   | 'internal'
 
 export class ApiError extends Error {
@@ -43,6 +44,16 @@ export function notFound(message: string): ApiError {
 
 export function conflict(message: string, details?: unknown): ApiError {
   return new ApiError(409, 'conflict', message, details)
+}
+
+/**
+ * Paywalled artifact (plan §7 Phase 3/4): the resource exists but the
+ * caller's org lacks the product entitlement. Phase 4 billing flips the
+ * entitlement; until then these answers stay locked (see
+ * src/lib/billing/entitlements.ts).
+ */
+export function paymentRequired(message: string, details?: unknown): ApiError {
+  return new ApiError(402, 'payment_required', message, details)
 }
 
 export function internal(message = 'Internal server error'): ApiError {

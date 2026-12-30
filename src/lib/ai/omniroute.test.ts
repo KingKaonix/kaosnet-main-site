@@ -57,9 +57,7 @@ describe('getOmniRouteConfig', () => {
 
 describe('parseUpstreamChunk', () => {
   it('parses a choice payload', () => {
-    const chunk = parseUpstreamChunk(
-      JSON.stringify({ choices: [{ delta: { content: 'hi' } }] }),
-    )
+    const chunk = parseUpstreamChunk(JSON.stringify({ choices: [{ delta: { content: 'hi' } }] }))
     expect(chunk?.choices?.[0]?.delta?.content).toBe('hi')
   })
 
